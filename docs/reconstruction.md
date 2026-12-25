@@ -2,6 +2,8 @@
 
 [AKF-0](../README.md) · [Verification script](../scripts/verify.py)
 
+The [manuscript](../paper/cubic-reconstruction.pdf) gives the derivation and examples. To rebuild it from [source](../paper/cubic-reconstruction.tex), run `latexmk -pdf cubic-reconstruction.tex` in `paper/`.
+
 ## Count intervals along lattice lines
 
 Use a plus background. A finite set of down spins meets each line parallel to a coordinate axis in disjoint intervals. Each interval breaks two bonds along that axis. If the total interval counts are $i,j,k$ and $X,Y,Z$ are the three values of $e^{-4K_\mu}$, the weight relative to the background is $X^iY^jZ^k$. Write $\Phi$ for the logarithm per site after removing the background term. In the isotropic model,

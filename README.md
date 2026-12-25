@@ -2,6 +2,8 @@
 
 Low-temperature series for the nearest-neighbour ferromagnet on the simple cubic lattice at zero field.
 
+[Manuscript on directional reconstruction](paper/cubic-reconstruction.pdf) · [LaTeX](paper/cubic-reconstruction.tex)
+
 | Data or check | Highest order |
 |---|---:|
 | [Integer coefficients](data/zero_b32.csv) and internal consistency checks | 32 |

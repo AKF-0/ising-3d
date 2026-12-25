@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\title{Reconstructing the low-temperature series of the cubic Ising model from directional data}
+\author{AKF-0}
+\hypersetup{pdfauthor={AKF-0},pdftitle={Reconstructing the low-temperature series of the cubic Ising model from directional data},pdfsubject={Research manuscript, CC BY 4.0}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count intervals of reversed spins along each coordinate axis of the simple
+cubic lattice. Sorting the three counts reduces the directional data needed
+at scalar order $b$ to slices with index at most $\lfloor b/3\rfloor$.
+We derive a triangular inverse for a second representation based on
+reflected finite differences. In the accompanying tables, seven directional
+slices recover the zero-field energy series through order 23 in
+$e^{-4\beta J}$. A subset of 147 interval projections recovers it through
+order 17. We give the input ranges for both calculations and compare the
+energy normalization with published coefficients.
+\end{abstract}
+
+\section{Counting directional interfaces}
+For the nearest-neighbour ferromagnet on the simple cubic lattice, the
+energy of a finite droplet depends on its boundary. Conventional
+enumeration can group configurations by the total number of broken
+bonds \cite{bcl}. We retain three separate counts to ask how much of
+the anisotropic expansion determines a given isotropic coefficient.
+
+Take positive boundary spins and zero magnetic field. Write
+$K_\mu=\beta J_\mu>0$ and $(X,Y,Z)=(e^{-4K_x},e^{-4K_y},e^{-4K_z})$.
+Along any coordinate line, each maximal interval of down spins breaks
+two bonds. A droplet with $i,j,k$ intervals summed over the lines parallel
+to $x,y,z$, respectively, therefore has relative weight $X^iY^jZ^k$.
+Let $\Phi$ denote the formal bulk logarithm per site of the partition
+function divided by its all-plus weight. In the isotropic case set
+$K=\beta J$ and $y=e^{-4K}$. With $f$ and $u$ the free and internal
+energies per site, we obtain
+\begin{equation}
+ -\beta f=3K+\Phi(y,y,y),\qquad
+ a_b=b[y^b]\Phi(y,y,y),\qquad
+ u/J=-3+4\sum_{b\ge1}a_by^b .
+\end{equation}
+The last equality follows by taking the negative $K$ derivative.
+One reversed spin gives $a_3=3$. An adjacent pair has three orientations
+per site and gives $a_5=15$. At order six the logarithm subtracts the
+three adjacent pairs and half a coincident pair per site from the
+independent-spin count, giving $a_6=6(-3-1/2)=-21$.
+
+\section{Reconstruction by permutation symmetry}
+Define $F_{kij}=[Z^kX^iY^j]\Phi$ and $h_{kij}=kF_{kij}$. Axis permutations
+preserve $F$. The factor $k$ in the stored data must be removed before
+permuting. Each nonconstant monomial has three positive indices, since
+every nonempty configuration has a broken bond in each direction.
+\begin{equation}\label{orb}
+ a_b=b\sum_{\substack{1\le k\le i\le j\\k+i+j=b}}
+ \nu(k,i,j)\frac{h_{kij}}{k}.
+\end{equation}
+Here $\nu$ counts distinct permutations, taking values $1,3,6$ when
+the triple has one, two or three distinct entries. Indeed, grouping
+the diagonal specialization by permutation orbits gives \eqref{orb}.
+The smallest entry is at most $\lfloor b/3\rfloor$ and $i+j\le b-1$.
+Thus data for $k\le7$ and $i+j\le22$ suffice through $b=23$.
+At $b=24$ the triple $(8,8,8)$ escapes that range.
+
+\section{From vertical intervals to a triangular inverse}
+An interval $u$ of length $\ell_u$ in a vertical column has isolated
+weight $Z(XY)^{\ell_u}$. For intervals $u,v$ on neighbouring columns
+in the $x$ direction, each shared height removes two broken bonds.
+Their joint weight acquires a factor $X^{-s}$, where $s$ is the length
+of overlap. The $y$ direction gives $Y^{-s}$. Overlapping or touching
+intervals on the same column cannot be distinct maximal intervals and
+have pair factor zero. All other pairs have factor one.
+
+Writing each pair factor as $1+g_{uv}$ gives a graph expansion.
+In a finite box the normalized partition function is
+\[
+ \Xi=\sum_{n\ge0}\frac{Z^n}{n!}
+ \sum_{u_1,\ldots,u_n}(XY)^{\sum_\alpha\ell_{u_\alpha}}
+ \prod_{\alpha<\gamma}(1+g_{u_\alpha u_\gamma}).
+\]
+The factorial removes the labelling of intervals. Expanding the product
+and decomposing graphs into connected components shows that $\log\Xi$
+retains the connected graphs. At order $k$ the factor $k$ in $h$ changes
+the factorial denominator to $(k-1)!$. This accounts for the scale in
+the archived graph contributions \cite{data}.
+
+At fixed $k$ set $r=2k-1$, $w_d=(-1)^d\binom rd$ for $0\le d\le r$
+and $w_d=0$ otherwise. Write $c_{kij}=-\mathbf{1}_{i=j}w_{r-i}$.
+Multiplying $k[Z^k]\Phi$ by $(1-XY)^r$ gives a coefficient array
+$D_{ij}=\sum_{d=0}^r w_d h_{k,i-d,j-d}$. We use zero whenever an
+index is nonpositive. Define the projection
+\begin{equation}\label{proj}
+ R_{kij}=c_{kij}+D_{ij}-D_{r-j,r-i}.
+\end{equation}
+Reflection keeps $i-j$ fixed and sends $i+j$ to $2r-i-j$.
+The offset records the diagonal convention used in the data.
+
+\paragraph{Inversion.}
+For every sorted positive triple, \eqref{proj} gives
+\begin{equation}\label{inv}
+ F_{kij}=\frac{R_{kij}-c_{kij}}{k}
+ -\sum_{d=1}^r w_d F_{k,i-d,j-d}
+ +\sum_{d=0}^r w_d F_{k,r-j-d,r-i-d}.
+\end{equation}
+Indeed $w_0=1$. The first sum lowers total degree by $2d$ and the
+second lowers it by $2(i+j-r+d)\ge2$, since $i+j\ge2k$.
+Sorting each positive triple on the right retains this strict decrease.
+Induction therefore recovers all $F$ up to any cutoff from the projections
+on the sorted triples up to that cutoff. For instance, $R_{111}=0$ and
+$c_{111}=-1$ give $F_{111}=1$. This proof concerns the inverse map.
+Producing the input projections still requires the connected contributions.
+
+\section{Finite checks and comparison with energy data}
+The archived scalar coefficients obey two identities. In addition to the
+energy conversion, logarithmic differentiation of the formal product
+$\exp\Phi(y,y,y)=\prod_{d\ge1}(1-y^d)^{-p_d}$ gives
+$a_b=\sum_{d\mid b}d p_d$. The verifier checks both through order 32.
+Table~\ref{orders} separates this internal test from the two inversions.
+As an external check, the energy entries through $b=24$ agree with
+$e_{2b}$ in Table I of Ref.~\cite{bcl}, where the expansion variable
+is $e^{-2K}$. For example $4a_{23}=62\,762\,602\,860$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Input and operation & Last $b$ & $a_b$ at that order\\
+\midrule
+Interval projections, Eqs.~\eqref{inv} and \eqref{orb} & 17 & $11\,334\,750$\\
+Directional coefficients, Eq.~\eqref{orb} & 23 & $15\,690\,650\,715$\\
+Scalar table, energy and divisor checks & 32 & $-908\,140\,932\,254\,568$\\
+\bottomrule
+\end{tabular}
+\caption{Three levels of verification for the zero-field series.}
+\label{orders}
+\end{table}
+
+For each of 252 projection rows the script checks that the signed graph
+columns sum to $(k-1)!(R_{kij}-c_{kij})$ and independently evaluates
+\eqref{proj} from the directional table. It passes only the 147 sorted
+rows to the inverse. The resulting $F$ agree entry by entry with the
+directional coefficients before the scalar sum.
+
+\paragraph{Directional poles.}
+Write $H_k(v)=k[Z^k]\Phi(v,v,Z)$. A single column gives
+$H_1(v)=\sum_{\ell\ge1}v^{2\ell}=v^2/(1-v^2)$.
+For the eight supplied rational functions the verifier multiplies the
+listed cyclotomic factors, normalizes the denominator at zero and checks
+that no factor divides the numerator. In each table entry the largest
+root order is $k+1$, with multiplicity one. For $k\le7$ the Taylor
+coefficients also agree with $\sum_{i+j=m}h_{kij}$ through $m=22$.
+These finite comparisons leave the all-order pole pattern open. Combining
+the directions can mix different $k$ at the same scalar degree, so a
+directional pole alone does not locate a singularity of the isotropic model.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B scripts/verify.py} from the repository root
+with Python 3.9 or later. The script uses integer and rational arithmetic
+on the four archived tables. It does not regenerate the graph enumeration
+or perform the external literature comparison.
+
+\begin{thebibliography}{2}
+\bibitem{bcl} G. Bhanot, M. Creutz and J. Lacki,
+\emph{Low temperature expansion for the 3-d Ising Model} (1992),
+\href{https://arxiv.org/abs/hep-lat/9206020}{arXiv:hep-lat/9206020}.
+\bibitem{data} AKF-0, \emph{Studies of the cubic Ising model},
+\href{https://github.com/AKF-0/ising-3d/tree/df554cce6dce1bb28214a64c92a625d851b57f00}{data and verification code, revision df554cc}.
+\end{thebibliography}
+\end{document}
